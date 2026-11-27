@@ -3,100 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ZİKR-İ FURKAN • Tecvidli Tilavet</title>
+  <title>ZİKR-İ FURKAN • Kur'an, Siyer, Mucizeler & Dualar</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <meta name="theme-color" content="#062b1c">
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif}
-    body{background:radial-gradient(circle at top center,#146c43 0%,#083824 45%,#031a10 100%);color:#f0fdf4;min-height:100vh;padding-bottom:80px;background-attachment:fixed}
-    header{background:linear-gradient(135deg,rgba(11,79,50,.95),rgba(4,31,20,.98));backdrop-filter:blur(8px);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #ffd166;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.45)}
-    header h1{font-size:17px;color:#ffd166;letter-spacing:.8px;display:flex;align-items:center;gap:10px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
-    .top-btns{display:flex;gap:8px}
-    .btn-top{background:rgba(20,108,67,.85);color:#fff;border:1px solid #ffd166;padding:7px 12px;border-radius:10px;font-size:13px;cursor:pointer;font-weight:600;transition:.15s}
-    .btn-top:active{transform:scale(.95)}
-    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:rgba(4,28,18,.75);border-bottom:1px solid rgba(255,209,102,.25)}
-    select{width:100%;padding:11px;border-radius:10px;background:#0a422b;color:#fff;border:1px solid #28a76d;font-size:13px;outline:none;font-weight:500}
-    .player-bar{margin:14px 16px;background:linear-gradient(90deg,rgba(15,92,60,.9),rgba(22,120,79,.9));border:1.5px solid #ffd166;border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-    .play-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#f4b41a);color:#041f14;border:none;font-size:17px;font-weight:bold;cursor:pointer;flex-shrink:0;box-shadow:0 2px 10px rgba(255,209,102,.4)}
+    body{background:radial-gradient(circle at top,#146c43 0%,#083824 45%,#031a10 100%);color:#f0fdf4;min-height:100vh;padding-bottom:80px}
+    header{background:rgba(6,43,28,.96);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #ffd166;position:sticky;top:0;z-index:20;gap:8px;flex-wrap:wrap}
+    header h1{font-size:16px;color:#ffd166;display:flex;align-items:center;gap:8px}
+    .top-btns{display:flex;gap:5px;flex-wrap:wrap}
+    .btn-top{background:#146c43;color:#fff;border:1px solid #ffd166;padding:6px 9px;border-radius:9px;font-size:11.5px;cursor:pointer;font-weight:600}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:11px 16px;background:rgba(4,28,18,.75)}
+    select{width:100%;padding:10px;border-radius:10px;background:#0a422b;color:#fff;border:1px solid #28a76d;font-size:13px}
+    .hadis-box{margin:12px 16px 0;background:rgba(11,79,50,.92);border:1.5px solid #ffd166;border-radius:14px;padding:12px 15px}
+    .hadis-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+    .hadis-top span{font-size:11.5px;font-weight:700;color:#ffd166}
+    .hadis-txt{font-size:13px;color:#ecfdf5;line-height:1.55;font-style:italic}
+    .hadis-src{font-size:11px;color:#86efac;margin-top:5px;text-align:right;font-weight:600}
+    .player-bar{margin:12px 16px;background:rgba(15,92,60,.92);border:1.5px solid #ffd166;border-radius:14px;padding:12px 15px;display:flex;align-items:center;gap:12px}
+    .play-btn{width:44px;height:44px;border-radius:50%;background:#ffd166;color:#041f14;border:none;font-size:17px;font-weight:bold;cursor:pointer}
     .p-info{flex:1;overflow:hidden}
-    .p-info h4{font-size:14px;color:#ffd166;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .p-info h4{font-size:14px;color:#ffd166}
     .p-info small{font-size:11px;color:#d1fae5}
     .ayah-list{padding:0 16px;display:flex;flex-direction:column;gap:12px}
-    .ayah-card{background:rgba(8,52,34,.82);border:1px solid rgba(40,167,109,.45);border-radius:14px;padding:15px 16px;transition:.2s;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-    .ayah-card.active{border-color:#ffd166;background:rgba(15,84,55,.95);box-shadow:0 0 18px rgba(255,209,102,.28)}
+    .ayah-card{background:rgba(8,52,34,.84);border:1px solid #28a76d;border-radius:14px;padding:15px}
+    .ayah-card.active{border-color:#ffd166;background:rgba(15,84,55,.96)}
     .ayah-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .badge{background:#0d5c3b;color:#ffd166;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid rgba(255,209,102,.5)}
-    .listen-btn{background:linear-gradient(135deg,#1ea866,#146c43);color:#fff;border:1px solid #ffd166;padding:6px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600}
-    .arabic{font-size:28px;line-height:2.1;text-align:right;direction:rtl;color:#ffffff;font-family:'Amiri','Traditional Arabic',serif;margin:8px 0}
-    .translit{font-size:13px;color:#86efac;font-style:italic;margin-bottom:6px;line-height:1.5}
+    .badge{background:#0d5c3b;color:#ffd166;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700}
+    .listen-btn{background:#1ea866;color:#fff;border:1px solid #ffd166;padding:6px 13px;border-radius:8px;font-size:12px;cursor:pointer}
+    .arabic{font-size:28px;line-height:2.1;text-align:right;direction:rtl;color:#fff;margin:8px 0}
+    .translit{font-size:13px;color:#86efac;font-style:italic;margin-bottom:6px}
     .meal{font-size:14px;color:#ecfdf5;line-height:1.6}
-    .modal{position:fixed;inset:0;background:rgba(2,18,11,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-    .modal-box{background:radial-gradient(circle at top,#146c43,#062b1c);border:2px solid #ffd166;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center}
-    .modal-box h3{color:#ffd166;margin-bottom:16px;font-size:18px}
-    .zikir-num{font-size:56px;font-weight:bold;color:#fff;margin:12px 0}
-    .zikir-tap{width:135px;height:135px;border-radius:50%;background:radial-gradient(circle,#1ea866,#093b26);border:4px solid #ffd166;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin:10px auto;display:block;box-shadow:0 4px 20px rgba(255,209,102,.3)}
-    .zikir-tap:active{transform:scale(.94)}
-    .m-actions{display:flex;gap:10px;justify-content:center;margin-top:16px}
-    .vakit-row{display:flex;justify-content:space-between;padding:10px 14px;background:rgba(10,66,43,.85);border:1px solid rgba(255,209,102,.35);border-radius:10px;margin-bottom:8px;font-size:14px}
-    .vakit-row b{color:#ffd166}
+    .modal{position:fixed;inset:0;background:rgba(2,18,11,.92);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+    .modal-box{background:#0b422b;border:2px solid #ffd166;border-radius:18px;padding:18px;width:100%;max-width:480px;max-height:86vh;overflow-y:auto;text-align:center}
+    .modal-box h3{color:#ffd166;margin-bottom:12px;font-size:18px}
+    .zikir-num{font-size:54px;font-weight:bold;color:#fff;margin:10px 0}
+    .zikir-tap{width:130px;height:130px;border-radius:50%;background:#1ea866;border:4px solid #ffd166;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;margin:10px auto;display:block}
+    .m-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}
+    .vakit-row{display:flex;justify-content:space-between;padding:10px 14px;background:#0a422b;border:1px solid #ffd166;border-radius:10px;margin-bottom:8px;font-size:14px}
+    .info-card{text-align:left;background:#062b1c;border:1px solid #ffd166;border-radius:12px;padding:13px;margin-bottom:10px}
+    .info-card h4{color:#ffd166;font-size:14.5px;margin-bottom:6px}
+    .info-card p{font-size:13px;color:#ecfdf5;line-height:1.6}
+    .info-card small{display:block;color:#86efac;font-size:11px;margin-top:6px}
+    .dua-ar{font-size:21px;text-align:right;direction:rtl;color:#fff;margin:6px 0}
+    .dua-tr{font-size:12.5px;color:#86efac;font-style:italic;margin-bottom:5px}
+    .esma-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+    .esma-item{background:#062b1c;border:1px solid #ffd166;border-radius:11px;padding:10px;cursor:pointer}
+    .esma-item b{color:#ffd166;font-size:13.5px;display:block}
+    .esma-item small{color:#a7f3d0;font-size:11px;display:block;margin-top:2px}
     @media(max-width:600px){.controls{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header>
     <h1>
-      <svg width="34" height="34" viewBox="0 0 100 100" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(255,209,102,0.6))">
-        <defs>
-          <radialGradient id="gZ" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#1ea866"/>
-            <stop offset="100%" stop-color="#052216"/>
-          </radialGradient>
-        </defs>
-        <circle cx="50" cy="50" r="45" fill="url(#gZ)" stroke="#ffd166" stroke-width="4.5"/>
+      <svg width="32" height="32" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#0d5c3b" stroke="#ffd166" stroke-width="5"/>
         <path d="M 62 24 A 28 28 0 1 0 62 76 A 22 22 0 1 1 62 24 Z" fill="#ffd166"/>
         <circle cx="66" cy="50" r="7" fill="#ffd166"/>
       </svg>
       ZİKR-İ FURKAN
     </h1>
     <div class="top-btns">
-      <button class="btn-top" onclick="openZikir()">📿 Zikir</button>
+      <button class="btn-top" onclick="openSiyer()">📖 Siyer & Mucizeler</button>
+      <button class="btn-top" onclick="openSunnet()">🌿 Sünnetler</button>
+      <button class="btn-top" onclick="openDualar()">🤲 Sırlı Dualar</button>
+      <button class="btn-top" onclick="openEsma()">✨ Esma</button>
+      <button class="btn-top" onclick="openZikir('Genel Zikir',0)">📿 Zikir</button>
       <button class="btn-top" onclick="openVakit()">🌙 Vakitler</button>
     </div>
   </header>
 
   <div class="controls">
     <select id="surahSel" onchange="loadSurah(this.value)"></select>
-               <select id="reciterSel" onchange="changeReciter()">
+    <select id="reciterSel" onchange="changeReciter()">
       <option value="ar.abdulbasitmurattal">🎙 Abdülbasit Abdüssamed (Tecvidli Tilavet)</option>
       <option value="ar.abdulsamad">🎙 Abdülbasit Abdüssamed (Ağır Tecvid / Mücevved)</option>
       <option value="ar.alafasy">🎙 Mishary Rashid Alafasy</option>
       <option value="ar.mahermuaiqly">🎙 Maher Al Muaiqly</option>
       <option value="ar.husary">🎙 Mahmud Halil el-Husari</option>
     </select>
+  </div>
 
-
-
-
+  <div class="hadis-box">
+    <div class="hadis-top">
+      <span>📜 GÜNÜN SAHİH HADİSİ</span>
+      <button class="btn-top" onclick="nextHadis()">🔄 Değiştir</button>
+    </div>
+    <div class="hadis-txt" id="hadisTxt"></div>
+    <div class="hadis-src" id="hadisSrc"></div>
   </div>
 
   <div class="player-bar">
     <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
     <div class="p-info">
       <h4 id="pTitle">Fatiha Suresi • 1. Ayet</h4>
-      <small id="pSub">Abdülbasit Abdüssamed (Tecvidli)</small>
+      <small id="pSub">Abdülbasit Abdüssamed (Tecvidli Tilavet)</small>
     </div>
     <button class="btn-top" id="trToggle" onclick="toggleTr()">Okunuş: Açık</button>
   </div>
 
-  <div class="ayah-list" id="ayahList">
-    <p style="text-align:center;padding:40px;color:#a7f3d0">Sure yükleniyor, lütfen bekleyin...</p>
+  <div class="ayah-list" id="ayahList"></div>
+
+  <div class="modal" id="contentModal">
+    <div class="modal-box">
+      <h3 id="cModalTitle"></h3>
+      <div id="cModalBody"></div>
+      <div class="m-actions"><button class="btn-top" onclick="closeModals()">Kapat</button></div>
+    </div>
   </div>
 
   <div class="modal" id="zikirModal">
     <div class="modal-box">
-      <h3>📿 Dijital Zikirmatik</h3>
+      <h3 id="zikirTitle">📿 Dijital Zikirmatik</h3>
+      <small id="zikirTarget" style="color:#86efac"></small>
       <div class="zikir-num" id="zikirCount">0</div>
       <button class="zikir-tap" onclick="addZikir()">ZİKİR ÇEK</button>
       <div class="m-actions">
@@ -109,34 +131,79 @@
   <div class="modal" id="vakitModal">
     <div class="modal-box">
       <h3>🌙 İstanbul Namaz Vakitleri</h3>
-      <div id="vakitList">Vakitler yükleniyor...</div>
-      <div class="m-actions">
-        <button class="btn-top" onclick="closeModals()">Kapat</button>
-      </div>
+      <div id="vakitList"></div>
+      <div class="m-actions"><button class="btn-top" onclick="closeModals()">Kapat</button></div>
     </div>
   </div>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-
 const API="https:/"+"/api.alquran.cloud/v1";
 const VAKIT_API="https:/"+"/://aladhan.com";
-
 let currentSurah=1,currentAyah=0,ayahData=[],showTr=true,isPlaying=false;
 let zikir=Number(localStorage.getItem("zf_zikir")||0);
 const audio=new Audio();
 
+const HADISLER=[
+  {t:"Ameller niyetlere göredir. Herkese ancak niyet ettiği şey vardır.",s:"Buhârî, Bed'ü'l-Vahy, 1"},
+  {t:"Sizin en hayırlınız, Kur'an'ı öğrenen ve öğretendir.",s:"Buhârî, Fezâilü'l-Kur'ân, 21"},
+  {t:"Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.",s:"Buhârî, İlim, 11"},
+  {t:"İnsanlara merhamet etmeyene Allah da merhamet etmez.",s:"Buhârî, Tevhîd, 2"},
+  {t:"Müslüman, elinden ve dilinden diğer Müslümanların emin olduğu kimsedir.",s:"Buhârî, Îmân, 4"},
+  {t:"Kim bir mü'minin dünya sıkıntılarından birini giderirse, Allah da onun kıyamet günü sıkıntılarından birini giderir.",s:"Müslim, Zikir, 38"},
+  {t:"Zenginlik mal çokluğuyla değil, gönül tokluğuyladır.",s:"Buhârî, Rikâk, 15"},
+  {t:"Temizlik imanın yarısıdır.",s:"Müslim, Tahâret, 1"}
+];
+let hadisIdx=Math.floor(Date.now()/86400000)%HADISLER.length;
+function renderHadis(){hadisTxt.innerText="“"+HADISLER[hadisIdx].t+"”";hadisSrc.innerText="— "+HADISLER[hadisIdx].s;}
+function nextHadis(){hadisIdx=(hadisIdx+1)%HADISLER.length;renderHadis();}
+
+const SIYER_MUCIZE=[
+  {b:"🌌 İsrâ ve Miraç Mucizesi",p:"Recep ayının 27. gecesinde Cebrâil (a.s.), Burak ile Peygamber Efendimizi (s.a.v.) Mescid-i Harâm'dan Mescid-i Aksâ'ya götürdü (İsrâ). Orada peygamberlere imam olup namaz kıldırdıktan sonra göklere yükseltildi (Miraç). Bu gecede ümmete beş vakit namaz ve Bakara Suresi'nin son iki ayeti (Âmenerrasûlü) hediye edildi.",k:"İsrâ Suresi, 1; Buhârî, Salât, 1"},
+  {b:"🌕 Ay'ın İkiye Yarılması (Şakk-ı Kamer)",p:"Mekke müşrikleri mucize isteyince Peygamber Efendimiz (s.a.v.) mübarek şehadet parmağıyla dolunaya işaret etti. Allah'ın izniyle Ay tam ortadan ikiye ayrıldı; bir yarısı Ebû Kubeys dağının, diğer yarısı Kuaykıan dağının üzerinde göründü.",k:"Kamer Suresi, 1-2; Buhârî, Menâkıb, 27"},
+  {b:"🕊️ Hicret ve Sevr Mağarası Mucizesi",p:"Hicret esnasında Sevr Mağarası'na sığındıklarında bir örümcek mağara girişine ağ ördü ve iki güvercin yuva yaptı. Müşrikler mağara ağzına gelip geri döndüler.",k:"Tevbe Suresi, 40; Buhârî"},
+  {b:"🌊 Kur'an Mucizesi: Denizlerin Karışmaması",p:"İki denizin karşılaştığı halde tuzluluk ve yoğunluk farkıyla sularının birbirine karışmadığını ve aralarında engel (berzah) olduğunu Kur'an 1400 yıl önce bildirmiştir.",k:"Rahmân Suresi, 19-20"},
+  {b:"✨ Kur'an Mucizesi: Evrenin Genişlemesi",p:"Modern astronomi evrenin genişlediğini 20. yüzyılda keşfetmeden asırlar önce Kur'an 'Biz göğü kudretimizle bina ettik ve şüphesiz biz onu genişleticiyiz' buyurmuştur.",k:"Zâriyât Suresi, 47"},
+  {b:"☄️ Kur'an Mucizesi: Demirin İndirilmesi",p:"Demir atomunun süpernova patlamalarıyla uzaydan göktaşlarıyla Dünya'ya indiği gerçeği Kur'an'da 'Demiri indirdik' ifadesiyle bildirilmiştir.",k:"Hadîd Suresi, 25"}
+];
+
+const SUNNETLER=[
+  {b:"💧 Su İçme Sünneti",p:"Suyu oturarak, sağ elle, Besmele çekerek, üç yudumda ve bardağa nefes vermeden içmek.",k:"Müslim, Eşribe, 121"},
+  {b:"😊 Tebessüm ve Selamlaşma",p:"Mü'minlere güler yüzle selam vermek; 'Kardeşinin yüzüne tebessüm etmen sadakadır.'",k:"Tirmizî, Birr, 36"},
+  {b:"🍽️ Yemek Adabı Sünneti",p:"Yemekten önce ve sonra elleri yıkamak, Besmele ile sağ elle önünden yemek ve şükretmek.",k:"Buhârî, Et'ime, 2"},
+  {b:"🌙 Uyku ve Uyanış Sünneti",p:"Abdestli olarak sağ yanı üzerine yatmak, 3 İhlâs, 3 Felak, 3 Nâs ve Âyetel Kürsî okumak.",k:"Buhârî, Daavât, 12"}
+];
+
+const DUALAR=[
+  {b:"💎 Rızık & Borçtan Kurtuluş Duası",ar:"اَللّٰهُمَّ اكْفِن۪ي بِحَلَالِكَ عَنْ حَرَامِكَ وَاَغْنِن۪ي بِفَضْلِكَ عَمَّنْ سِوَاكَ",tr:"Allâhümmekfinî bi-halâlike an harâmike ve ağninî bi-fadlike ammen sivâk.",p:"Allah'ım! Helal kıldıklarınla beni haramlardan koru ve lütfunla beni Senden başkasına muhtaç etme."},
+  {b:"🛡️ Nazar ve Kötülüklerden Korunma",ar:"بِسْمِ اللّٰهِ الَّذ۪ي لَا يَضُرُّ مَعَ اسْمِه۪ شَيْءٌ فِي الْاَرْضِ وَلَا فِي السَّمَٓاءِ وَهُوَ السَّم۪يعُ الْعَل۪يمُ",tr:"Bismillâhillezî lâ yedurru ma'asmihî şey'ün fil-ardı ve lâ fis-semâi ve hüves-semîul-alîm.",p:"İsmiyle yerde ve gökte hiçbir şeyin zarar veremeyeceği Allah'ın adıyla. (Sabah-akşam 3 defa)"},
+  {b:"🌿 Şifa Duası",ar:"اَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ وَاشْفِ اَنْتَ الشَّاف۪ي لَا شِفَٓاءَ اِلَّا شِفَٓاؤُكَ",tr:"Ezhibil-be'se Rabben-nâsi veşfi enteş-şâfî lâ şifâe illâ şifâüke.",p:"Ey insanların Rabbi! Hastalığı gider, şifa ver. Şifa veren ancak Sensin."},
+  {b:"🔑 Sıkıntıdan Kurtuluş (Yunus A.S. Duası)",ar:"لَٓا اِلٰهَ اِلَّٓا اَنْتَ سُبْحَانَكَ اِنّ۪ي كُنْتُ مِنَ الظَّالِم۪ينَ",tr:"Lâ ilâhe illâ ente sübhâneke innî küntü minez-zâlimîn.",p:"Senden başka ilah yoktur. Seni tenzih ederim. Gerçekten ben nefsine zulmedenlerden oldum."}
+];
+
+const ESMALAR=[
+  {n:"Yâ Rezzâk (الرزاق)",a:"Rızık ve bereket veren",c:308},
+  {n:"Yâ Fettâh (الفتاح)",a:"Kapalı kapıları açan",c:489},
+  {n:"Yâ Şâfî (الشافي)",a:"Maddi manevi şifa veren",c:391},
+  {n:"Yâ Vedûd (الودود)",a:"Sevgi ve muhabbet veren",c:20},
+  {n:"Yâ Latîf (اللطيف)",a:"Lütfu sonsuz olan",c:129},
+  {n:"Yâ Hafîz (الحفيظ)",a:"Tehlikelerden koruyan",c:998}
+];
+function openSiyer(){cModalTitle.innerText="📖 Siyer, Miraç & Kur'an Mucizeleri";cModalBody.innerHTML=SIYER_MUCIZE.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.p}</p><small>${x.k}</small></div>`).join("");contentModal.style.display="flex";}
+function openSunnet(){cModalTitle.innerText="🌿 Peygamberimizin (s.a.v.) Sünnetleri";cModalBody.innerHTML=SUNNETLER.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.p}</p><small>${x.k}</small></div>`).join("");contentModal.style.display="flex";}
+function openDualar(){cModalTitle.innerText="🤲 Sırlı & Faziletli Dualar";cModalBody.innerHTML=DUALAR.map(d=>`<div class="info-card"><h4>${d.b}</h4><div class="dua-ar">${d.ar}</div><div class="dua-tr">${d.tr}</div><p>${d.p}</p></div>`).join("");contentModal.style.display="flex";}
+function openEsma(){cModalTitle.innerText="✨ Esmaül Hüsna";cModalBody.innerHTML=`<div class="esma-grid">`+ESMALAR.map(e=>`<div class="esma-item" onclick="closeModals();openZikir('${e.n}',${e.c})"><b>${e.n}</b><small>${e.a} (${e.c})</small></div>`).join("")+`</div>`;contentModal.style.display="flex";}
+
 async function initApp(){
+  renderHadis();
   try{
-    const r=await fetch(API+"/surah");
-    const d=await r.json();
+    const r=await fetch(API+"/surah");const d=await r.json();
     surahSel.innerHTML=d.data.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.numberOfAyahs} Ayet)</option>`).join("");
     loadSurah(1);
-  }catch(e){ayahList.innerHTML="<p style='text-align:center;padding:30px'>Bağlantı hatası, sayfayı yenileyin.</p>";}
+  }catch(e){setTimeout(initApp,1500);}
 }
 
 async function loadSurah(num){
   currentSurah=Number(num);currentAyah=0;audio.pause();isPlaying=false;playBtn.innerText="▶";
-  ayahList.innerHTML="<p style='text-align:center;padding:40px;color:#a7f3d0'>Ayetler hazırlanıyor...</p>";
   const rec=reciterSel.value;
   try{
     const [arRes,trRes,mealRes]=await Promise.all([
@@ -145,33 +212,13 @@ async function loadSurah(num){
       fetch(`${API}/surah/${num}/tr.diyanet`).then(r=>r.json())
     ]);
     const sName=arRes.data.englishName;
-    ayahData=arRes.data.ayahs.map((a,i)=>({
-      num:a.number,
-      inSurah:a.numberInSurah,
-      surah:sName,
-      arabic:a.text,
-      audioUrl:a.audio,
-      translit:trRes.data.ayahs[i].text,
-      meal:mealRes.data.ayahs[i].text
-    }));
-    renderAyahs();
-    updatePlayerInfo();
-  }catch(e){ayahList.innerHTML="<p style='text-align:center;padding:30px'>Sure yüklenemedi.</p>";}
+    ayahData=arRes.data.ayahs.map((a,i)=>({num:a.number,inSurah:a.numberInSurah,surah:sName,arabic:a.text,translit:trRes.data.ayahs[i].text,meal:mealRes.data.ayahs[i].text}));
+    renderAyahs();updatePlayerInfo();
+  }catch(e){setTimeout(()=>loadSurah(num),1500);}
 }
 
-
 function renderAyahs(){
-  ayahList.innerHTML=ayahData.map((a,i)=>`
-    <div class="ayah-card ${i===currentAyah?'active':''}" id="ayah_${i}">
-      <div class="ayah-head">
-        <span class="badge">${a.surah} • ${a.inSurah}. Ayet</span>
-        <button class="listen-btn" onclick="playAyah(${i})">▶ Dinle</button>
-      </div>
-      <div class="arabic">${a.arabic}</div>
-      ${showTr?`<div class="translit">${a.translit}</div>`:""}
-      <div class="meal">${a.meal}</div>
-    </div>
-  `).join("");
+  ayahList.innerHTML=ayahData.map((a,i)=>`<div class="ayah-card ${i===currentAyah?'active':''}" id="ayah_${i}"><div class="ayah-head"><span class="badge">${a.surah} • ${a.inSurah}. Ayet</span><button class="listen-btn" onclick="playAyah(${i})">▶ Dinle</button></div><div class="arabic">${a.arabic}</div>${showTr?`<div class="translit">${a.translit}</div>`:""}<div class="meal">${a.meal}</div></div>`).join("");
 }
 
 function updatePlayerInfo(){
@@ -181,67 +228,45 @@ function updatePlayerInfo(){
 }
 
 function playAyah(idx){
-  currentAyah=idx;
-  const a=ayahData[idx];
-  const rec=reciterSel.value;
-  audio.pause();
-  audio.src="https:/"+"/cdn.islamic.network/quran/audio/64/"+rec+"/"+a.num+".mp3";
-  audio.load();
-  audio.play().catch(e=>console.log("Ses:",e));
-  isPlaying=true;playBtn.innerText="⏸";
-  updatePlayerInfo();renderAyahs();
-  const el=document.getElementById("ayah_"+idx);
-  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  currentAyah=idx;const a=ayahData[idx];const rec=reciterSel.value;
+  audio.pause();audio.src="https:/"+"/cdn.islamic.network/quran/audio/64/"+rec+"/"+a.num+".mp3";
+  audio.load();audio.play().catch(()=>{});
+  isPlaying=true;playBtn.innerText="⏸";updatePlayerInfo();renderAyahs();
 }
-
-function togglePlay(){
-  if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}
-  else{if(!audio.src)playAyah(currentAyah);else{audio.play();isPlaying=true;playBtn.innerText="⏸";}}
-}
-function changeReciter(){
-  updatePlayerInfo();
-  if(isPlaying)playAyah(currentAyah);
-}
-
+function togglePlay(){if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}else{if(!audio.src)playAyah(currentAyah);else{audio.play();isPlaying=true;playBtn.innerText="⏸";}}}
+function changeReciter(){updatePlayerInfo();if(isPlaying)playAyah(currentAyah);}
 function toggleTr(){showTr=!showTr;trToggle.innerText=showTr?"Okunuş: Açık":"Okunuş: Kapalı";renderAyahs();}
 audio.onended=()=>{if(currentAyah+1<ayahData.length)playAyah(currentAyah+1);else{isPlaying=false;playBtn.innerText="▶";}};
 
-function openZikir(){zikirCount.innerText=zikir;zikirModal.style.display="flex";}
-function addZikir(){
-  zikir++;localStorage.setItem("zf_zikir",zikir);zikirCount.innerText=zikir;
-  if(navigator.vibrate)navigator.vibrate(30);
-  if(window.firebaseDB)window.firebaseDB.collection("zikir_stats").doc("genel").set({toplam:firebase.firestore.FieldValue.increment(1)},{merge:true});
-}
+function openZikir(title,target){zikirTitle.innerText="📿 "+(title||"Zikirmatik");zikirTarget.innerText=target?"Hedef: "+target+" Defa":"Serbest Zikir";zikirCount.innerText=zikir;zikirModal.style.display="flex";}
+function addZikir(){zikir++;localStorage.setItem("zf_zikir",zikir);zikirCount.innerText=zikir;if(window.firebaseDB)window.firebaseDB.collection("zikir_stats").doc("genel").set({toplam:firebase.firestore.FieldValue.increment(1)},{merge:true});}
 function resetZikir(){zikir=0;localStorage.setItem("zf_zikir",0);zikirCount.innerText=0;}
 
 async function openVakit(){
   vakitModal.style.display="flex";
-  try{
-    const r=await fetch(VAKIT_API);const d=await r.json();const t=d.data.timings;
-    vakitList.innerHTML=`
-      <div class="vakit-row"><span>İmsak</span><b>${t.Fajr}</b></div>
-      <div class="vakit-row"><span>Güneş</span><b>${t.Sunrise}</b></div>
-      <div class="vakit-row"><span>Öğle</span><b>${t.Dhuhr}</b></div>
-      <div class="vakit-row"><span>İkindi</span><b>${t.Asr}</b></div>
-      <div class="vakit-row"><span>Akşam</span><b>${t.Maghrib}</b></div>
-      <div class="vakit-row"><span>Yatsı</span><b>${t.Isha}</b></div>
-    `;
-  }catch(e){vakitList.innerHTML="Vakitler alınamadı.";}
+  const r=await fetch(VAKIT_API);const d=await r.json();const t=d.data.timings;
+  vakitList.innerHTML=`<div class="vakit-row"><span>İmsak</span><b>${t.Fajr}</b></div><div class="vakit-row"><span>Güneş</span><b>${t.Sunrise}</b></div><div class="vakit-row"><span>Öğle</span><b>${t.Dhuhr}</b></div><div class="vakit-row"><span>İkindi</span><b>${t.Asr}</b></div><div class="vakit-row"><span>Akşam</span><b>${t.Maghrib}</b></div><div class="vakit-row"><span>Yatsı</span><b>${t.Isha}</b></div>`;
 }
-function closeModals(){zikirModal.style.display="none";vakitModal.style.display="none";}
+function closeModals(){contentModal.style.display="none";zikirModal.style.display="none";vakitModal.style.display="none";}
 
 initApp();
 
 (function(){
   const base=["https://www","gstatic","com/firebasejs/10.14.1/"].join(".");
-  const libs=["firebase-app-compat.js","firebase-analytics-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js"];
+  const libs=["firebase-app-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js"];
   let loaded=0;
   libs.forEach(file=>{
     const s=document.createElement("script");s.src=base+file;
     s.onload=()=>{loaded++;if(loaded===libs.length){
-      firebase.initializeApp({apiKey:"AIzaSyBxZYXhfJITj6VgHHHKoo58_T0kIYHRJ7U",authDomain:"vuslat-a9bd5."+"firebaseapp.com",projectId:"vuslat-a9bd5",storageBucket:"vuslat-a9bd5.firebasestorage.app",messagingSenderId:"757001180650",appId:"1:757001180650:web:cc2cd7c0d2809dfb830e93",measurementId:"G-G8TMWV1819"});
-      window.firebaseApp=firebase.app();window.firebaseAuth=firebase.auth();window.firebaseDB=firebase.firestore();
-      console.log("ZİKR-İ FURKAN Firebase Bağlantısı Hazır!");
+      firebase.initializeApp({
+        apiKey:"AIzaSyBxZYXhfJITj6VgHHHKoo58_T0kIYHRJ7U",
+        authDomain:"vuslat-a9bd5."+"firebaseapp.com",
+        projectId:"vuslat-a9bd5",
+        storageBucket:"vuslat-a9bd5.firebasestorage.app",
+        messagingSenderId:"757001180650",
+        appId:"1:757001180650:web:cc2cd7c0d2809dfb830e93"
+      });
+      window.firebaseDB=firebase.firestore();
     }};
     document.body.appendChild(s);
   });

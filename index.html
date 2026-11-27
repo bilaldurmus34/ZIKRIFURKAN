@@ -182,7 +182,10 @@ function updatePlayerInfo(){
 function playAyah(idx){
   currentAyah=idx;
   const a=ayahData[idx];
-  audio.src=a.audioUrl;
+  const rec=reciterSel.value;
+  audio.pause();
+  audio.src="https:/"+"/cdn.islamic.network/quran/audio/64/"+rec+"/"+a.num+".mp3";
+  audio.load();
   audio.play().catch(e=>console.log("Ses:",e));
   isPlaying=true;playBtn.innerText="⏸";
   updatePlayerInfo();renderAyahs();
@@ -190,14 +193,15 @@ function playAyah(idx){
   if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-
-
-
 function togglePlay(){
   if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}
   else{if(!audio.src)playAyah(currentAyah);else{audio.play();isPlaying=true;playBtn.innerText="⏸";}}
 }
-function changeReciter(){updatePlayerInfo();if(isPlaying)playAyah(currentAyah);}
+function changeReciter(){
+  updatePlayerInfo();
+  if(isPlaying)playAyah(currentAyah);
+}
+
 function toggleTr(){showTr=!showTr;trToggle.innerText=showTr?"Okunuş: Açık":"Okunuş: Kapalı";renderAyahs();}
 audio.onended=()=>{if(currentAyah+1<ayahData.length)playAyah(currentAyah+1);else{isPlaying=false;playBtn.innerText="▶";}};
 

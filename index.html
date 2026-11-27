@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ZİKR-İ FURKAN • Tecvidli Tilavet</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#0b4f32">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif}
+    body{background:linear-gradient(180deg,#062b1c 0%,#093b26 50%,#052216 100%);color:#f0fdf4;min-height:100vh;padding-bottom:80px}
+    header{background:linear-gradient(135deg,#0d5c3b,#073823);padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #198754;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+    header h1{font-size:17px;color:#ffd166;letter-spacing:.6px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+    .top-btns{display:flex;gap:8px}
+    .btn-top{background:#146c43;color:#fff;border:1px solid #25a56a;padding:7px 12px;border-radius:10px;font-size:13px;cursor:pointer;font-weight:600;transition:.15s}
+    .btn-top:active{transform:scale(.95)}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:#083824;border-bottom:1px solid #156643}
+    select{width:100%;padding:11px;border-radius:10px;background:#0c4d32;color:#fff;border:1px solid #208c5c;font-size:13px;outline:none;font-weight:500}
+    .player-bar{margin:14px 16px;background:linear-gradient(90deg,#0f5c3c,#16784f);border:1px solid #28a76d;border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+    .play-btn{width:44px;height:44px;border-radius:50%;background:#ffd166;color:#062b1c;border:none;font-size:17px;font-weight:bold;cursor:pointer;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+    .p-info{flex:1;overflow:hidden}
+    .p-info h4{font-size:14px;color:#ffd166;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .p-info small{font-size:11px;color:#d1fae5}
+    .ayah-list{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+    .ayah-card{background:#0a3d28;border:1px solid #176b47;border-radius:14px;padding:15px 16px;transition:.2s}
+    .ayah-card.active{border-color:#ffd166;background:#0f5437;box-shadow:0 0 16px rgba(255,209,102,.2)}
+    .ayah-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .badge{background:#146c43;color:#ffd166;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid #229963}
+    .listen-btn{background:#1ea866;color:#fff;border:none;padding:6px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600}
+    .arabic{font-size:28px;line-height:2.1;text-align:right;direction:rtl;color:#ffffff;font-family:'Amiri','Traditional Arabic',serif;margin:8px 0}
+    .translit{font-size:13px;color:#86efac;font-style:italic;margin-bottom:6px;line-height:1.5}
+    .meal{font-size:14px;color:#ecfdf5;line-height:1.6}
+    .modal{position:fixed;inset:0;background:rgba(2,18,11,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+    .modal-box{background:#0b422b;border:2px solid #229963;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center}
+    .modal-box h3{color:#ffd166;margin-bottom:16px;font-size:18px}
+    .zikir-num{font-size:56px;font-weight:bold;color:#fff;margin:12px 0}
+    .zikir-tap{width:135px;height:135px;border-radius:50%;background:radial-gradient(circle,#1ea866,#0d5c3b);border:4px solid #ffd166;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin:10px auto;display:block;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+    .zikir-tap:active{transform:scale(.94)}
+    .m-actions{display:flex;gap:10px;justify-content:center;margin-top:16px}
+    .vakit-row{display:flex;justify-content:space-between;padding:10px 14px;background:#0e5236;border:1px solid #1b7a52;border-radius:10px;margin-bottom:8px;font-size:14px}
+    .vakit-row b{color:#ffd166}
+    @media(max-width:600px){.controls{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🕌 ZİKR-İ FURKAN</h1>
+    <div class="top-btns">
+      <button class="btn-top" onclick="openZikir()">📿 Zikir</button>
+      <button class="btn-top" onclick="openVakit()">🕌 Vakitler</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <select id="surahSel" onchange="loadSurah(this.value)"></select>
+    <select id="reciterSel" onchange="changeReciter()">
+      <option value="ar.abdulbasitmurattal">🎙 Abdülbasit Abdüssamed (Tecvidli)</option>
+      <option value="ar.abdulsamad">🎙 Abdülbasit Abdüssamed (Mücevved)</option>
+      <option value="ar.alafasy">🎙 Mishary Rashid Alafasy</option>
+      <option value="ar.mahermuaiqly">🎙 Maher Al Muaiqly</option>
+      <option value="ar.husary">🎙 Mahmud Halil el-Husari</option>
+    </select>
+  </div>
+
+  <div class="player-bar">
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <div class="p-info">
+      <h4 id="pTitle">Fatiha Suresi • 1. Ayet</h4>
+      <small id="pSub">Abdülbasit Abdüssamed (Tecvidli)</small>
+    </div>
+    <button class="btn-top" id="trToggle" onclick="toggleTr()">Okunuş: Açık</button>
+  </div>
+
+  <div class="ayah-list" id="ayahList">
+    <p style="text-align:center;padding:40px;color:#a7f3d0">Sure yükleniyor, lütfen bekleyin...</p>
+  </div>
+
+  <div class="modal" id="zikirModal">
+    <div class="modal-box">
+      <h3>📿 Dijital Zikirmatik</h3>
+      <div class="zikir-num" id="zikirCount">0</div>
+      <button class="zikir-tap" onclick="addZikir()">ZİKİR ÇEK</button>
+      <div class="m-actions">
+        <button class="btn-top" onclick="resetZikir()">Sıfırla</button>
+        <button class="btn-top" onclick="closeModals()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="vakitModal">
+    <div class="modal-box">
+      <h3>🕌 İstanbul Namaz Vakitleri</h3>
+      <div id="vakitList">Vakitler yükleniyor...</div>
+      <div class="m-actions">
+        <button class="btn-top" onclick="closeModals()">Kapat</button>
+      </div>
+    </div>
+  </div>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+
+const API="https://"+"api.alquran.cloud/v1";
+const VAKIT_API="https://"+"://aladhan.com";
+
+let currentSurah=1,currentAyah=0,ayahData=[],showTr=true,isPlaying=false;
+let zikir=Number(localStorage.getItem("zf_zikir")||0);
+const audio=new Audio();
+
+async function initApp(){
+  try{
+    const r=await fetch(API+"/surah");
+    const d=await r.json();
+    surahSel.innerHTML=d.data.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.numberOfAyahs} Ayet)</option>`).join("");
+    loadSurah(1);
+  }catch(e){ayahList.innerHTML="<p style='text-align:center;padding:30px'>Bağlantı hatası, sayfayı yenileyin.</p>";}
+}
+
+async function loadSurah(num){
+  currentSurah=Number(num);currentAyah=0;audio.pause();isPlaying=false;playBtn.innerText="▶";
+  ayahList.innerHTML="<p style='text-align:center;padding:40px;color:#a7f3d0'>Ayetler hazırlanıyor...</p>";
+  try{
+    const [arRes,trRes,mealRes]=await Promise.all([
+      fetch(`${API}/surah/${num}/quran-uthmani`).then(r=>r.json()),
+      fetch(`${API}/surah/${num}/tr.transliteration`).then(r=>r.json()),
+      fetch(`${API}/surah/${num}/tr.diyanet`).then(r=>r.json())
+    ]);
+    const sName=arRes.data.englishName;
+    ayahData=arRes.data.ayahs.map((a,i)=>({
+      num:a.number,
+      inSurah:a.numberInSurah,
+      surah:sName,
+      arabic:a.text,
+      translit:trRes.data.ayahs[i].text,
+      meal:mealRes.data.ayahs[i].text
+    }));
+    renderAyahs();
+    updatePlayerInfo();
+  }catch(e){ayahList.innerHTML="<p style='text-align:center;padding:30px'>Sure yüklenemedi.</p>";}
+}
+
+function renderAyahs(){
+  ayahList.innerHTML=ayahData.map((a,i)=>`
+    <div class="ayah-card ${i===currentAyah?'active':''}" id="ayah_${i}">
+      <div class="ayah-head">
+        <span class="badge">${a.surah} • ${a.inSurah}. Ayet</span>
+        <button class="listen-btn" onclick="playAyah(${i})">▶ Dinle</button>
+      </div>
+      <div class="arabic">${a.arabic}</div>
+      ${showTr?`<div class="translit">${a.translit}</div>`:""}
+      <div class="meal">${a.meal}</div>
+    </div>
+  `).join("");
+}
+
+function updatePlayerInfo(){
+  if(!ayahData[currentAyah])return;
+  pTitle.innerText=`${ayahData[currentAyah].surah} • ${ayahData[currentAyah].inSurah}. Ayet`;
+  pSub.innerText=reciterSel.options[reciterSel.selectedIndex].text.replace("🎙 ","");
+}
+
+function playAyah(idx){
+  currentAyah=idx;
+  const a=ayahData[idx];
+  const rec=reciterSel.value;
+  audio.src=`https://`+`cdn.islamic.network/quran/audio/128/${rec}/${a.num}.mp3`;
+  audio.play();isPlaying=true;playBtn.innerText="⏸";
+  updatePlayerInfo();renderAyahs();
+  const el=document.getElementById("ayah_"+idx);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function togglePlay(){
+  if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}
+  else{if(!audio.src)playAyah(currentAyah);else{audio.play();isPlaying=true;playBtn.innerText="⏸";}}
+}
+function changeReciter(){updatePlayerInfo();if(isPlaying)playAyah(currentAyah);}
+function toggleTr(){showTr=!showTr;trToggle.innerText=showTr?"Okunuş: Açık":"Okunuş: Kapalı";renderAyahs();}
+audio.onended=()=>{if(currentAyah+1<ayahData.length)playAyah(currentAyah+1);else{isPlaying=false;playBtn.innerText="▶";}};
+
+function openZikir(){zikirCount.innerText=zikir;zikirModal.style.display="flex";}
+function addZikir(){zikir++;localStorage.setItem("zf_zikir",zikir);zikirCount.innerText=zikir;if(navigator.vibrate)navigator.vibrate(30);}
+function resetZikir(){zikir=0;localStorage.setItem("zf_zikir",0);zikirCount.innerText=0;}
+
+async function openVakit(){
+  vakitModal.style.display="flex";
+  try{
+    const r=await fetch(VAKIT_API);const d=await r.json();const t=d.data.timings;
+    vakitList.innerHTML=`
+      <div class="vakit-row"><span>İmsak</span><b>${t.Fajr}</b></div>
+      <div class="vakit-row"><span>Güneş</span><b>${t.Sunrise}</b></div>
+      <div class="vakit-row"><span>Öğle</span><b>${t.Dhuhr}</b></div>
+      <div class="vakit-row"><span>İkindi</span><b>${t.Asr}</b></div>
+      <div class="vakit-row"><span>Akşam</span><b>${t.Maghrib}</b></div>
+      <div class="vakit-row"><span>Yatsı</span><b>${t.Isha}</b></div>
+    `;
+  }catch(e){vakitList.innerHTML="Vakitler alınamadı.";}
+}
+function closeModals(){zikirModal.style.display="none";vakitModal.style.display="none";}
+
+initApp();
+</script>
+</body>
+</html>

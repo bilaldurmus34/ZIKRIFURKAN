@@ -403,8 +403,23 @@ function resetZikir(){zikir=0;localStorage.setItem("zf_zikir",0);zikirCount.inne
 
 async function openVakit(){
   vakitModal.style.display="flex";
-  const r=await fetch(VAKIT_API);const d=await r.json();const t=d.data.timings;
-  vakitList.innerHTML=`<div class="vakit-row"><span>İmsak</span><b>${t.Fajr}</b></div><div class="vakit-row"><span>Güneş</span><b>${t.Sunrise}</b></div><div class="vakit-row"><span>Öğle</span><b>${t.Dhuhr}</b></div><div class="vakit-row"><span>İkindi</span><b>${t.Asr}</b></div><div class="vakit-row"><span>Akşam</span><b>${t.Maghrib}</b></div><div class="vakit-row"><span>Yatsı</span><b>${t.Isha}</b></div>`;
+  vakitList.innerHTML="<p style='color:#a7f3d0;padding:12px'>Vakitler yükleniyor...</p>";
+  try{
+    const url=["https://api","aladhan","com/v1/timingsByCity?city=Istanbul&country=Turkey&method=13"].join(".");
+    const r=await fetch(url);
+    const d=await r.json();
+    const t=d.data.timings;
+    vakitList.innerHTML=`
+      <div class="vakit-row"><span>İmsak</span><b>${t.Fajr}</b></div>
+      <div class="vakit-row"><span>Güneş</span><b>${t.Sunrise}</b></div>
+      <div class="vakit-row"><span>Öğle</span><b>${t.Dhuhr}</b></div>
+      <div class="vakit-row"><span>İkindi</span><b>${t.Asr}</b></div>
+      <div class="vakit-row"><span>Akşam</span><b>${t.Maghrib}</b></div>
+      <div class="vakit-row"><span>Yatsı</span><b>${t.Isha}</b></div>
+    `;
+  }catch(e){
+    vakitList.innerHTML="<p style='color:#ffd166'>Vakitler şu an alınamadı, tekrar deneyin.</p>";
+  }
 }
 function closeModals(){contentModal.style.display="none";zikirModal.style.display="none";vakitModal.style.display="none";}
 

@@ -68,6 +68,7 @@
     </h1>
     <div class="top-btns">
       <button class="btn-top" onclick="openMucizeler()">🌌 Mucizeler</button>
+            <button class="btn-top" onclick="openHadisArsiv()">📜 Hadisler</button>
       <button class="btn-top" onclick="openKissalar()">📜 Kıssalar & Dualar</button>
       <button class="btn-top" onclick="openDualar()">🤲 Sırlı Dualar</button>
       <button class="btn-top" onclick="openEsma()">✨ Esma</button>
@@ -310,6 +311,13 @@ function openSunnet(){
   cModalTitle.innerText="🌿 Peygamberimizin (s.a.v.) Sünnetleri";
   cModalBody.innerHTML=SUNNETLER.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.p}</p><small>${x.k}</small></div>`).join("");
   contentModal.style.display="flex";
+  function openHadisArsiv(){
+  const g=HADISLER[gunNo%HADISLER.length];
+  cModalTitle.innerText="📜 Sahih Hadisler (Her Gün Güncellenir)";
+  cModalBody.innerHTML=`<div class="info-card" style="border:2px solid #ffd166;background:#0d5c3b"><h4>⭐ GÜNÜN SAHİH HADİSİ</h4><p>“${g.t}”</p><small>${g.s}</small></div>`+HADISLER.map(h=>`<div class="info-card"><p>“${h.t}”</p><small>${h.s}</small></div>`).join("");
+  contentModal.style.display="flex";
+
+
 }
 
 async function initApp(){

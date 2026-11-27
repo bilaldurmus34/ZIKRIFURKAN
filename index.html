@@ -7,63 +7,74 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="theme-color" content="#0b4f32">
+  <meta name="theme-color" content="#062b1c">
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif}
-    body{background:linear-gradient(180deg,#062b1c 0%,#093b26 50%,#052216 100%);color:#f0fdf4;min-height:100vh;padding-bottom:80px}
-    header{background:linear-gradient(135deg,#0d5c3b,#073823);padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #198754;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-    header h1{font-size:17px;color:#ffd166;letter-spacing:.6px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+    body{background:radial-gradient(circle at top center,#146c43 0%,#083824 45%,#031a10 100%);color:#f0fdf4;min-height:100vh;padding-bottom:80px;background-attachment:fixed}
+    header{background:linear-gradient(135deg,rgba(11,79,50,.95),rgba(4,31,20,.98));backdrop-filter:blur(8px);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #ffd166;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+    header h1{font-size:17px;color:#ffd166;letter-spacing:.8px;display:flex;align-items:center;gap:10px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
     .top-btns{display:flex;gap:8px}
-    .btn-top{background:#146c43;color:#fff;border:1px solid #25a56a;padding:7px 12px;border-radius:10px;font-size:13px;cursor:pointer;font-weight:600;transition:.15s}
+    .btn-top{background:rgba(20,108,67,.85);color:#fff;border:1px solid #ffd166;padding:7px 12px;border-radius:10px;font-size:13px;cursor:pointer;font-weight:600;transition:.15s}
     .btn-top:active{transform:scale(.95)}
-    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:#083824;border-bottom:1px solid #156643}
-    select{width:100%;padding:11px;border-radius:10px;background:#0c4d32;color:#fff;border:1px solid #208c5c;font-size:13px;outline:none;font-weight:500}
-    .player-bar{margin:14px 16px;background:linear-gradient(90deg,#0f5c3c,#16784f);border:1px solid #28a76d;border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 15px rgba(0,0,0,.25)}
-    .play-btn{width:44px;height:44px;border-radius:50%;background:#ffd166;color:#062b1c;border:none;font-size:17px;font-weight:bold;cursor:pointer;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:rgba(4,28,18,.75);border-bottom:1px solid rgba(255,209,102,.25)}
+    select{width:100%;padding:11px;border-radius:10px;background:#0a422b;color:#fff;border:1px solid #28a76d;font-size:13px;outline:none;font-weight:500}
+    .player-bar{margin:14px 16px;background:linear-gradient(90deg,rgba(15,92,60,.9),rgba(22,120,79,.9));border:1.5px solid #ffd166;border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+    .play-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#f4b41a);color:#041f14;border:none;font-size:17px;font-weight:bold;cursor:pointer;flex-shrink:0;box-shadow:0 2px 10px rgba(255,209,102,.4)}
     .p-info{flex:1;overflow:hidden}
     .p-info h4{font-size:14px;color:#ffd166;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .p-info small{font-size:11px;color:#d1fae5}
     .ayah-list{padding:0 16px;display:flex;flex-direction:column;gap:12px}
-    .ayah-card{background:#0a3d28;border:1px solid #176b47;border-radius:14px;padding:15px 16px;transition:.2s}
-    .ayah-card.active{border-color:#ffd166;background:#0f5437;box-shadow:0 0 16px rgba(255,209,102,.2)}
+    .ayah-card{background:rgba(8,52,34,.82);border:1px solid rgba(40,167,109,.45);border-radius:14px;padding:15px 16px;transition:.2s;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+    .ayah-card.active{border-color:#ffd166;background:rgba(15,84,55,.95);box-shadow:0 0 18px rgba(255,209,102,.28)}
     .ayah-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .badge{background:#146c43;color:#ffd166;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid #229963}
-    .listen-btn{background:#1ea866;color:#fff;border:none;padding:6px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600}
+    .badge{background:#0d5c3b;color:#ffd166;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid rgba(255,209,102,.5)}
+    .listen-btn{background:linear-gradient(135deg,#1ea866,#146c43);color:#fff;border:1px solid #ffd166;padding:6px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600}
     .arabic{font-size:28px;line-height:2.1;text-align:right;direction:rtl;color:#ffffff;font-family:'Amiri','Traditional Arabic',serif;margin:8px 0}
     .translit{font-size:13px;color:#86efac;font-style:italic;margin-bottom:6px;line-height:1.5}
     .meal{font-size:14px;color:#ecfdf5;line-height:1.6}
-    .modal{position:fixed;inset:0;background:rgba(2,18,11,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-    .modal-box{background:#0b422b;border:2px solid #229963;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center}
+    .modal{position:fixed;inset:0;background:rgba(2,18,11,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+    .modal-box{background:radial-gradient(circle at top,#146c43,#062b1c);border:2px solid #ffd166;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center}
     .modal-box h3{color:#ffd166;margin-bottom:16px;font-size:18px}
     .zikir-num{font-size:56px;font-weight:bold;color:#fff;margin:12px 0}
-    .zikir-tap{width:135px;height:135px;border-radius:50%;background:radial-gradient(circle,#1ea866,#0d5c3b);border:4px solid #ffd166;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin:10px auto;display:block;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+    .zikir-tap{width:135px;height:135px;border-radius:50%;background:radial-gradient(circle,#1ea866,#093b26);border:4px solid #ffd166;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin:10px auto;display:block;box-shadow:0 4px 20px rgba(255,209,102,.3)}
     .zikir-tap:active{transform:scale(.94)}
     .m-actions{display:flex;gap:10px;justify-content:center;margin-top:16px}
-    .vakit-row{display:flex;justify-content:space-between;padding:10px 14px;background:#0e5236;border:1px solid #1b7a52;border-radius:10px;margin-bottom:8px;font-size:14px}
+    .vakit-row{display:flex;justify-content:space-between;padding:10px 14px;background:rgba(10,66,43,.85);border:1px solid rgba(255,209,102,.35);border-radius:10px;margin-bottom:8px;font-size:14px}
     .vakit-row b{color:#ffd166}
     @media(max-width:600px){.controls{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header>
-    <h1>🕌 ZİKR-İ FURKAN</h1>
+    <h1>
+      <svg width="34" height="34" viewBox="0 0 100 100" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(255,209,102,0.6))">
+        <defs>
+          <radialGradient id="gZ" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1ea866"/>
+            <stop offset="100%" stop-color="#052216"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="45" fill="url(#gZ)" stroke="#ffd166" stroke-width="4.5"/>
+        <path d="M 62 24 A 28 28 0 1 0 62 76 A 22 22 0 1 1 62 24 Z" fill="#ffd166"/>
+        <circle cx="66" cy="50" r="7" fill="#ffd166"/>
+      </svg>
+      ZİKR-İ FURKAN
+    </h1>
     <div class="top-btns">
       <button class="btn-top" onclick="openZikir()">📿 Zikir</button>
-      <button class="btn-top" onclick="openVakit()">🕌 Vakitler</button>
+      <button class="btn-top" onclick="openVakit()">🌙 Vakitler</button>
     </div>
   </header>
 
   <div class="controls">
     <select id="surahSel" onchange="loadSurah(this.value)"></select>
-            <select id="reciterSel" onchange="changeReciter()">
+    <select id="reciterSel" onchange="changeReciter()">
       <option value="ar.abdulbasitmurattal">🎙 Abdülbasit Abdüssamed (Tecvidli)</option>
       <option value="ar.abdulsamad">🎙 Abdülbasit Abdüssamed (Mücevved)</option>
       <option value="ar.alafasy">🎙 Mishary Rashid Alafasy</option>
       <option value="ar.mahermuaiqly">🎙 Maher Al Muaiqly</option>
       <option value="ar.husary">🎙 Mahmud Halil el-Husari</option>
     </select>
-
-
   </div>
 
   <div class="player-bar">
@@ -93,7 +104,7 @@
 
   <div class="modal" id="vakitModal">
     <div class="modal-box">
-      <h3>🕌 İstanbul Namaz Vakitleri</h3>
+      <h3>🌙 İstanbul Namaz Vakitleri</h3>
       <div id="vakitList">Vakitler yükleniyor...</div>
       <div class="m-actions">
         <button class="btn-top" onclick="closeModals()">Kapat</button>
@@ -103,8 +114,8 @@
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
-const API="https://"+"api.alquran.cloud/v1";
-const VAKIT_API="https://"+"://aladhan.com";
+const API="https:/"+"/api.alquran.cloud/v1";
+const VAKIT_API="https:/"+"/://aladhan.com";
 
 let currentSurah=1,currentAyah=0,ayahData=[],showTr=true,isPlaying=false;
 let zikir=Number(localStorage.getItem("zf_zikir")||0);
@@ -174,7 +185,6 @@ function playAyah(idx){
   if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-
 function togglePlay(){
   if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}
   else{if(!audio.src)playAyah(currentAyah);else{audio.play();isPlaying=true;playBtn.innerText="⏸";}}
@@ -226,4 +236,3 @@ initApp();
 </script>
 </body>
 </html>
-

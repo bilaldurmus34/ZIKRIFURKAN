@@ -133,9 +133,10 @@ async function initApp(){
 async function loadSurah(num){
   currentSurah=Number(num);currentAyah=0;audio.pause();isPlaying=false;playBtn.innerText="▶";
   ayahList.innerHTML="<p style='text-align:center;padding:40px;color:#a7f3d0'>Ayetler hazırlanıyor...</p>";
+  const rec=reciterSel.value;
   try{
     const [arRes,trRes,mealRes]=await Promise.all([
-      fetch(`${API}/surah/${num}/quran-uthmani`).then(r=>r.json()),
+      fetch(`${API}/surah/${num}/${rec}`).then(r=>r.json()),
       fetch(`${API}/surah/${num}/tr.transliteration`).then(r=>r.json()),
       fetch(`${API}/surah/${num}/tr.diyanet`).then(r=>r.json())
     ]);
@@ -145,6 +146,7 @@ async function loadSurah(num){
       inSurah:a.numberInSurah,
       surah:sName,
       arabic:a.text,
+      audioUrl:a.audio,
       translit:trRes.data.ayahs[i].text,
       meal:mealRes.data.ayahs[i].text
     }));
@@ -152,6 +154,7 @@ async function loadSurah(num){
     updatePlayerInfo();
   }catch(e){ayahList.innerHTML="<p style='text-align:center;padding:30px'>Sure yüklenemedi.</p>";}
 }
+
 
 function renderAyahs(){
   ayahList.innerHTML=ayahData.map((a,i)=>`

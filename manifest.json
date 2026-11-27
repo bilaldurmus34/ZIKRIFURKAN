@@ -1,14 +1,14 @@
 {
-  "id": "/KURAN-NURU/",
+  "id": "/ZIKRIFURKAN/",
   "name": "ZİKR-İ FURKAN",
   "short_name": "ZİKR-İ FURKAN",
   "description": "Zikr-i Furkan: Tecvidli Kur'an-ı Kerim Tilaveti, Dijital Zikirmatik ve Namaz Vakitleri",
-  "start_url": "/KURAN-NURU/",
-  "scope": "/KURAN-NURU/",
+  "start_url": "/ZIKRIFURKAN/",
+  "scope": "/ZIKRIFURKAN/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#09110e",
-  "theme_color": "#0f5132",
+  "background_color": "#062b1c",
+  "theme_color": "#0b4f32",
   "icons": [
     {
       "src": "icon.png",

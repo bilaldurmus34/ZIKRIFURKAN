@@ -164,7 +164,7 @@ function playAyah(idx){
   currentAyah=idx;
   const a=ayahData[idx];
   const rec=reciterSel.value;
-  audio.src=`https://`+`cdn.islamic.network/quran/audio/128/${rec}/${a.num}.mp3`;
+ audio.src=["https://cdn","islamic","network/quran/audio/128/"].join(".")+rec/{a.num}.mp3;
   audio.play();isPlaying=true;playBtn.innerText="⏸";
   updatePlayerInfo();renderAyahs();
   const el=document.getElementById("ayah_"+idx);

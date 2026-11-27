@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ZİKR-İ FURKAN • Kur'an, Siyer, Mucizeler & Dualar</title>
+  <title>ZİKR-İ FURKAN • Kur'an, Mucizeler, Kıssalar & Dualar</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -67,10 +67,11 @@
       ZİKR-İ FURKAN
     </h1>
     <div class="top-btns">
-      <button class="btn-top" onclick="openSiyer()">📖 Siyer & Mucizeler</button>
-      <button class="btn-top" onclick="openSunnet()">🌿 Sünnetler</button>
+      <button class="btn-top" onclick="openMucizeler()">🌌 Mucizeler</button>
+      <button class="btn-top" onclick="openKissalar()">📜 Kıssalar & Dualar</button>
       <button class="btn-top" onclick="openDualar()">🤲 Sırlı Dualar</button>
       <button class="btn-top" onclick="openEsma()">✨ Esma</button>
+      <button class="btn-top" onclick="openSunnet()">🌿 Sünnet</button>
       <button class="btn-top" onclick="openZikir('Genel Zikir',0)">📿 Zikir</button>
       <button class="btn-top" onclick="openVakit()">🌙 Vakitler</button>
     </div>
@@ -153,45 +154,163 @@ const HADISLER=[
   {t:"Zenginlik mal çokluğuyla değil, gönül tokluğuyladır.",s:"Buhârî, Rikâk, 15"},
   {t:"Temizlik imanın yarısıdır.",s:"Müslim, Tahâret, 1"}
 ];
-let hadisIdx=Math.floor(Date.now()/86400000)%HADISLER.length;
+const gunNo=Math.floor(Date.now()/86400000);
+let hadisIdx=gunNo%HADISLER.length;
 function renderHadis(){hadisTxt.innerText="“"+HADISLER[hadisIdx].t+"”";hadisSrc.innerText="— "+HADISLER[hadisIdx].s;}
 function nextHadis(){hadisIdx=(hadisIdx+1)%HADISLER.length;renderHadis();}
 
-const SIYER_MUCIZE=[
-  {b:"🌌 İsrâ ve Miraç Mucizesi",p:"Recep ayının 27. gecesinde Cebrâil (a.s.), Burak ile Peygamber Efendimizi (s.a.v.) Mescid-i Harâm'dan Mescid-i Aksâ'ya götürdü (İsrâ). Orada peygamberlere imam olup namaz kıldırdıktan sonra göklere yükseltildi (Miraç). Bu gecede ümmete beş vakit namaz ve Bakara Suresi'nin son iki ayeti (Âmenerrasûlü) hediye edildi.",k:"İsrâ Suresi, 1; Buhârî, Salât, 1"},
-  {b:"🌕 Ay'ın İkiye Yarılması (Şakk-ı Kamer)",p:"Mekke müşrikleri mucize isteyince Peygamber Efendimiz (s.a.v.) mübarek şehadet parmağıyla dolunaya işaret etti. Allah'ın izniyle Ay tam ortadan ikiye ayrıldı; bir yarısı Ebû Kubeys dağının, diğer yarısı Kuaykıan dağının üzerinde göründü.",k:"Kamer Suresi, 1-2; Buhârî, Menâkıb, 27"},
-  {b:"🕊️ Hicret ve Sevr Mağarası Mucizesi",p:"Hicret esnasında Sevr Mağarası'na sığındıklarında bir örümcek mağara girişine ağ ördü ve iki güvercin yuva yaptı. Müşrikler mağara ağzına gelip geri döndüler.",k:"Tevbe Suresi, 40; Buhârî"},
-  {b:"🌊 Kur'an Mucizesi: Denizlerin Karışmaması",p:"İki denizin karşılaştığı halde tuzluluk ve yoğunluk farkıyla sularının birbirine karışmadığını ve aralarında engel (berzah) olduğunu Kur'an 1400 yıl önce bildirmiştir.",k:"Rahmân Suresi, 19-20"},
-  {b:"✨ Kur'an Mucizesi: Evrenin Genişlemesi",p:"Modern astronomi evrenin genişlediğini 20. yüzyılda keşfetmeden asırlar önce Kur'an 'Biz göğü kudretimizle bina ettik ve şüphesiz biz onu genişleticiyiz' buyurmuştur.",k:"Zâriyât Suresi, 47"},
-  {b:"☄️ Kur'an Mucizesi: Demirin İndirilmesi",p:"Demir atomunun süpernova patlamalarıyla uzaydan göktaşlarıyla Dünya'ya indiği gerçeği Kur'an'da 'Demiri indirdik' ifadesiyle bildirilmiştir.",k:"Hadîd Suresi, 25"}
+const MUCIZELER=[
+  {
+    b:"☄️ Demirin Gökten İndirilmesi (Süpernova Mucizesi)",
+    ar:"وَاَنْزَلْنَا الْحَد۪يدَ ف۪يهِ بَأْسٌ شَد۪يدٌ وَمَنَافِعُ لِلنَّاسِ",
+    tr:"Ve enzelnâl-hadîde fîhi be'sün şedîdün ve menâfiu lin-nâs.",
+    m:"Ve kendisinde çetin bir sertlik ve insanlar için faydalar bulunan demiri de indirdik. (Hadîd, 25)",
+    p:"Kur'an'da demir için 'yarattık' yerine 'indirdik' (enzelnâ) buyrulmuştur. Astrofizik keşfetmiştir ki demir atomu Dünya'da veya Güneş'te oluşamaz; ancak Güneş'ten yüzlerce kat büyük dev yıldızların süpernova patlamalarıyla uzaya saçılıp göktaşlarıyla Dünya'ya inmiştir. Hadîd Suresi'nin ebced değeri ve demirin izotop numarası 57'dir."
+  },
+  {
+    b:"🌊 İki Denizin Birbirine Karışmaması (Berzah Mucizesi)",
+    ar:"مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ ﴿١٩﴾ بَيْنَهُمَا بَرْزَخٌ لَا يَبْغِيَانِ ﴿٢٠﴾",
+    tr:"Merecel-bahreyni yeltekıyân. Beynehümâ berzahun lâ yebğıyân.",
+    m:"İki denizi kavuşmak üzere salıvermiştir. Aralarında bir engel vardır, birbirine karışmazlar. (Rahmân, 19-20)",
+    p:"Cebelitarık Boğazı'nda Akdeniz ile Atlas Okyanusu buluştuğu halde tuzluluk ve yoğunluk farkından doğan yüzey gerilimi kuvveti sayesinde suları birbirine karışmaz. Kaptan Jacques Cousteau'nun 20. yüzyılda keşfettiği bu sualtı perdesi 1400 yıl önce Kur'an'da haber verilmiştir."
+  },
+  {
+    b:"🌌 Evrenin Sürekli Genişlemesi (Kozmoloji Mucizesi)",
+    ar:"وَالسَّمَٓاءَ بَنَيْنَاهَا بِاَيْيدٍ وَاِنَّا لَمُوسِعُونَ",
+    tr:"Ves-semâe beneynâhâ bi-eydin ve innâ le-mûsiûn.",
+    m:"Göğü biz kendi kudretimizle bina ettik ve şüphesiz biz onu sürekli genişleticiyiz. (Zâriyât, 47)",
+    p:"1929'da Edwin Hubble galaksilerin birbirinden ışık hızına yakın hızlarla uzaklaştığını ve evrenin sürekli genişlediğini ispatladı. Kur'an'daki 'mûsiûn' (genişleticiler) ifadesi, bu kozmik genişlemenin her an devam ettiğini bildirir."
+  },
+  {
+    b:"🖐️ Parmak İzlerindeki Eşsiz Kimlik",
+    ar:"بَلٰى قَادِر۪ينَ عَلٰٓى اَنْ نُسَوِّيَ بَنَانَهُ",
+    tr:"Belâ kâdirîne alâ en nüsevviye benâneh.",
+    m:"Evet, bizim onun parmak uçlarını bile aynen eski haline getirmeye gücümüz yeter. (Kıyâme, 4)",
+    p:"Milyarlarca insanın (tek yumurta ikizleri dahil) parmak uçlarındaki kıvrımlar birbirinden tamamen farklıdır. 19. yüzyıl sonunda adli tıpta kimlik tespiti için keşfedilen bu hakikate Kur'an asırlar önce dikkat çekmiştir."
+  },
+  {
+    b:"🏔️ Dağların Yerkabuğunu Sabitleyen Kazıklar Olması",
+    ar:"وَالْجِبَالَ اَوْتَادًا",
+    tr:"Vel-cibâle evtâdâ.",
+    m:"Dağları da (yeryüzü için) birer kazık kılmadık mı? (Nebe, 7)",
+    p:"Jeolojideki 'izostazi' kanununa göre her dağın yerin altına doğru kendi yüksekliğinin 10-15 katı derinliğinde dev kökleri vardır. Bu kökler tıpkı çadır kazıkları gibi yerkabuğu plakalarını birbirine kenetleyip sarsıntıları dengeler."
+  },
+  {
+    b:"👶 Anne Karnındaki Üç Karanlık Evre",
+    ar:"يَخْلُقُكُمْ ف۪ي بُطُونِ اُمَّهَاتِكُمْ خَلْقًا مِنْ بَعْدِ خَلْقٍ ف۪ي ظُلُمَاتٍ ثَلٰثٍ",
+    tr:"Yahlukuküm fî butûni ümmehâtiküm halkan min ba'di halkın fî zulumâtin selâs.",
+    m:"Sizi annelerinizin karınlarında üç karanlık içinde bir yaratılıştan diğerine geçirerek yaratmaktadır. (Zümer, 6)",
+    p:"Embriyoloji ve ultrasonla keşfedilmiştir ki bebek anne rahminde birbirinden bağımsız üç karanlık katman içinde gelişir: Karın duvarı karanlığı, rahim duvarı karanlığı ve amniyon kesesi karanlığı."
+  }
+];
+const PEYGAMBER_KISSALARI=[
+  {
+    b:"🔥 Hz. Mûsâ (a.s.) • Tûr Dağı'nda Yanan Çalı ve Kızıldeniz",
+    k:"Hz. Mûsâ gece karanlığında Tûr Dağı eteklerinde uzaktan parlayan bir ateş gördü. Yaklaştığında yemyeşil bir çalının yanmadan nur saçtığını müşahede etti ve 'Ey Mûsâ! Ben senin Rabbinim' nidasıyla Rahmân olan Allah ile konuştu. Firavun'a tebliğe giderken dilindeki düğümün çözülmesi için dua etti ve asâsıyla Kızıldeniz'i yarıp ümmetini kurtardı.",
+    ar:"رَبِّ اشْرَحْ ل۪ي صَدْر۪ي وَيَسِّرْ ل۪يٓ اَمْر۪ي وَاحْلُلْ عُقْدَةً مِنْ لِسَان۪ي يَفْقَهُوا قَوْل۪ي",
+    tr:"Rabbişrah lî sadrî ve yessir lî emrî vahlül ukdeten min lisânî yefkahû kavlî.",
+    m:"Rabbim! Göğsüme genişlik ver, işimi kolaylaştır, dilimdeki düğümü çöz ki sözümü anlasınlar. (Tâhâ, 25-28)"
+  },
+  {
+    b:"🐋 Hz. Yûnus (a.s.) • Balığın Karnındaki Üç Karanlıktan Kurtuluş",
+    k:"Kavmi inanmayınca şehirden ayrılıp gemiye binen Hz. Yûnus, fırtınada çekilen kur'ada ismi çıkınca denize bırakıldı ve dev bir balık tarafından yutuldu. Gecenin, denizin ve balığın karnının karanlığında gözyaşlarıyla Rabbini tesbih edince Allah onu sahile selametle çıkardı.",
+    ar:"لَٓا اِلٰهَ اِلَّٓا اَنْتَ سُبْحَانَكَ اِنّ۪ي كُنْتُ مِنَ الظَّالِم۪ينَ",
+    tr:"Lâ ilâhe illâ ente sübhâneke innî küntü minez-zâlimîn.",
+    m:"Senden başka ilah yoktur. Seni tenzih ederim. Gerçekten ben nefsine zulmedenlerden oldum. (Enbiyâ, 87)"
+  },
+  {
+    b:"🔥 Hz. İbrâhim (a.s.) • Nemrut'un Ateşi ve Kâbe'nin İnşası",
+    k:"Putları kırdığı için Nemrut'un dev ateşine atılan Hz. İbrâhim, Allah'ın 'Ey ateş! İbrâhim'e serin ve esenlik ol' emriyle gül bahçesine kavuştu. Oğlu Hz. İsmâil ile Kâbe'yi inşa edip nesli için dua etti.",
+    ar:"رَبِّ اجْعَلْن۪ي مُق۪يمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّت۪ي رَبَّنَا وَتَقَبَّلْ دُعَٓاءِ",
+    tr:"Rabbic'alnî mukîmes-salâti ve min zürriyyetî rabbenâ ve tekabbel duâ.",
+    m:"Rabbim! Beni ve soyumu namazını dosdoğru kılanlardan eyle; duamı kabul buyur! (İbrâhim, 40)"
+  },
+  {
+    b:"👑 Hz. Yûsuf (a.s.) • Kuyudan Mısır Sarayına Sabır Destanı",
+    k:"Kardeşlerince kuyuya atılan, köle olarak satılan ve iftirayla yıllarca zindanda kalan Hz. Yûsuf, iffet ve sabrıyla Mısır hazinelerinin başına geçti. Ailesine kavuştuğunda Müslüman olarak vefat etmeyi diledi.",
+    ar:"تَوَفَّن۪ي مُسْلِمًا وَاَلْحِقْن۪ي بِالصَّالِح۪ينَ",
+    tr:"Teveffenî müslimen ve elhiknî bis-sâlihîn.",
+    m:"Canımı Müslüman olarak al ve beni salih kullarının arasına kat. (Yûsuf, 101)"
+  },
+  {
+    b:"🌿 Hz. Eyyûb (a.s.) • Ağır Hastalık ve Sabır Sınavı",
+    k:"Malını, evlatlarını ve sağlığını kaybeden Hz. Eyyûb yıllarca şükür ve sabırla Rabbine yöneldi. Allah ona şifa suyunu ihsan edip nimetlerini kat kat geri verdi.",
+    ar:"اَنّ۪ي مَسَّنِيَ الضُّرُّ وَاَنْتَ اَرْحَمُ الرَّاحِم۪ينَ",
+    tr:"Ennî messeniyed-durru ve ente erhamür-râhimîn.",
+    m:"Rabbim! Bana gerçekten zarar dokundu; Sen merhametlilerin en merhametlisisin. (Enbiyâ, 83)"
+  },
+  {
+    b:"🌌 Hz. Muhammed (s.a.v.) • İsrâ, Miraç Gecesi ve Ümmet Sevgisi",
+    k:"Miraç gecesinde Mescid-i Harâm'dan Mescid-i Aksâ'ya, oradan Sidretü'l-Müntehâ'ya yükseltildi. Ümmetine beş vakit namaz ve Âmenerrasûlü müjdesiyle döndü.",
+    ar:"رَبَّنَٓا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    tr:"Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhireti haseneten ve kınâ azâben-nâr.",
+    m:"Rabbimiz! Bize dünyada da ahirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)"
+  }
+];
+
+const DUALAR=[
+  {b:"💎 İsm-i Azam Rızık & Borçtan Kurtuluş Duası",ar:"اَللّٰهُمَّ اكْفِن۪ي بِحَلَالِكَ عَنْ حَرَامِكَ وَاَغْنِن۪ي بِفَضْلِكَ عَمَّنْ سِوَاكَ",tr:"Allâhümmekfinî bi-halâlike an harâmike ve ağninî bi-fadlike ammen sivâk.",p:"Allah'ım! Helal kıldıklarınla beni haramlardan koru ve lütfunla beni Senden başkasına muhtaç etme. (Sabah-akşam 7 defa)"},
+  {b:"🛡️ Nazar ve Görünmez Kötülüklere Karşı Korunma Zırhı",ar:"بِسْمِ اللّٰهِ الَّذ۪ي لَا يَضُرُّ مَعَ اسْمِه۪ شَيْءٌ فِي الْاَرْضِ وَلَا فِي السَّمَٓاءِ وَهُوَ السَّم۪يعُ الْعَل۪يمُ",tr:"Bismillâhillezî lâ yedurru ma'asmihî şey'ün fil-ardı ve lâ fis-semâi ve hüves-semîul-alîm.",p:"İsmiyle yerde ve gökte hiçbir şeyin zarar veremeyeceği Allah'ın adıyla. (Sabah 3, akşam 3 defa okunur.)"},
+  {b:"🌿 Şifa ve Ağrıların Dinmesi İçin Nebevî Dua",ar:"اَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ وَاشْفِ اَنْتَ الشَّاف۪ي لَا شِفَٓاءَ اِلَّا شِفَٓاؤُكَ",tr:"Ezhibil-be'se Rabben-nâsi veşfi enteş-şâfî lâ şifâe illâ şifâüke.",p:"Ey insanların Rabbi! Hastalığı gider, şifa ver. Şifa veren ancak Sensin. (Ağrıyan yere el konulup 7 defa okunur.)"},
+  {b:"🔑 Kapalı Kapıların Açılması Duası",ar:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ اَسْتَغ۪يثُ",tr:"Yâ Hayyü yâ Kayyûmü bi-rahmetike esteğîs.",p:"Ey diri olan ve kâinatı ayakta tutan Allah'ım! Rahmetinle Senden yardım diliyorum. (100 defa)"},
+  {b:"✨ Sekine ve Kalp Huzuru Ayeti",ar:"اَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ",tr:"Elâ bi-zikrillâhi tatmeinnül-kulûb.",p:"Bilesiniz ki kalpler ancak Allah'ı anmakla huzur bulur. (Ra'd, 28)"},
+  {b:"🕊️ Üzüntü, Keder ve Borç Yükünden Kurtuluş",ar:"اَللّٰهُمَّ اِنّ۪ي اَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَاَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ",tr:"Allâhümme innî eûzü bike minel-hemmi vel-hazen ve eûzü bike minel-aczi vel-kesel.",p:"Allah'ım! Üzüntü ve kederden, acizlik ve tembellikten Sana sığınırım."}
+];
+
+const ESMALAR=[
+  {n:"Allâh (الله)",a:"Bütün isimleri kendinde toplayan",c:66},
+  {n:"Er-Rahmân (الرحمن)",a:"Bütün mahlûkata merhamet eden",c:298},
+  {n:"Er-Rahîm (الرحيم)",a:"Mü'minlere çok merhamet eden",c:258},
+  {n:"Es-Selâm (السلام)",a:"Esenlik ve huzur veren",c:131},
+  {n:"El-Azîz (العزيز)",a:"İzzet sahibi, her şeye galip",c:94},
+  {n:"Er-Rezzâk (الرزاق)",a:"Bütün canlıların rızkını veren",c:308},
+  {n:"El-Fettâh (الفتاح)",a:"Kapalı kapıları ve müşkülleri açan",c:489},
+  {n:"El-Latîf (اللطيف)",a:"Lütfu ve keremi sonsuz olan",c:129},
+  {n:"El-Hafîz (الحفيظ)",a:"Her şeyi tehlikelerden koruyan",c:998},
+  {n:"El-Mucîb (المجيب)",a:"Duaları kabul eden",c:55},
+  {n:"El-Vedûd (الودود)",a:"Kullarını çok seven ve sevdiren",c:20},
+  {n:"El-Vekîl (الوكيل)",a:"Güvenenlerin işini yoluna koyan",c:66},
+  {n:"El-Ganiyy (الغني)",a:"Gerçek zenginlik veren",c:1060},
+  {n:"En-Nûr (النور)",a:"Gönülleri nurlandıran",c:256},
+  {n:"Eş-Şâfî (الشافي)",a:"Maddi ve manevi şifa veren",c:391},
+  {n:"Es-Sabûr (الصبور)",a:"Çok sabırlı olan",c:298}
 ];
 
 const SUNNETLER=[
   {b:"💧 Su İçme Sünneti",p:"Suyu oturarak, sağ elle, Besmele çekerek, üç yudumda ve bardağa nefes vermeden içmek.",k:"Müslim, Eşribe, 121"},
   {b:"😊 Tebessüm ve Selamlaşma",p:"Mü'minlere güler yüzle selam vermek; 'Kardeşinin yüzüne tebessüm etmen sadakadır.'",k:"Tirmizî, Birr, 36"},
-  {b:"🍽️ Yemek Adabı Sünneti",p:"Yemekten önce ve sonra elleri yıkamak, Besmele ile sağ elle önünden yemek ve şükretmek.",k:"Buhârî, Et'ime, 2"},
+  {b:"🍽️ Yemek Adabı Sünneti",p:"Yemekten önce ve sonra elleri yıkamak, Besmele ile sağ elle önünden yemek.",k:"Buhârî, Et'ime, 2"},
   {b:"🌙 Uyku ve Uyanış Sünneti",p:"Abdestli olarak sağ yanı üzerine yatmak, 3 İhlâs, 3 Felak, 3 Nâs ve Âyetel Kürsî okumak.",k:"Buhârî, Daavât, 12"}
 ];
-
-const DUALAR=[
-  {b:"💎 Rızık & Borçtan Kurtuluş Duası",ar:"اَللّٰهُمَّ اكْفِن۪ي بِحَلَالِكَ عَنْ حَرَامِكَ وَاَغْنِن۪ي بِفَضْلِكَ عَمَّنْ سِوَاكَ",tr:"Allâhümmekfinî bi-halâlike an harâmike ve ağninî bi-fadlike ammen sivâk.",p:"Allah'ım! Helal kıldıklarınla beni haramlardan koru ve lütfunla beni Senden başkasına muhtaç etme."},
-  {b:"🛡️ Nazar ve Kötülüklerden Korunma",ar:"بِسْمِ اللّٰهِ الَّذ۪ي لَا يَضُرُّ مَعَ اسْمِه۪ شَيْءٌ فِي الْاَرْضِ وَلَا فِي السَّمَٓاءِ وَهُوَ السَّم۪يعُ الْعَل۪يمُ",tr:"Bismillâhillezî lâ yedurru ma'asmihî şey'ün fil-ardı ve lâ fis-semâi ve hüves-semîul-alîm.",p:"İsmiyle yerde ve gökte hiçbir şeyin zarar veremeyeceği Allah'ın adıyla. (Sabah-akşam 3 defa)"},
-  {b:"🌿 Şifa Duası",ar:"اَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ وَاشْفِ اَنْتَ الشَّاف۪ي لَا شِفَٓاءَ اِلَّا شِفَٓاؤُكَ",tr:"Ezhibil-be'se Rabben-nâsi veşfi enteş-şâfî lâ şifâe illâ şifâüke.",p:"Ey insanların Rabbi! Hastalığı gider, şifa ver. Şifa veren ancak Sensin."},
-  {b:"🔑 Sıkıntıdan Kurtuluş (Yunus A.S. Duası)",ar:"لَٓا اِلٰهَ اِلَّٓا اَنْتَ سُبْحَانَكَ اِنّ۪ي كُنْتُ مِنَ الظَّالِم۪ينَ",tr:"Lâ ilâhe illâ ente sübhâneke innî küntü minez-zâlimîn.",p:"Senden başka ilah yoktur. Seni tenzih ederim. Gerçekten ben nefsine zulmedenlerden oldum."}
-];
-
-const ESMALAR=[
-  {n:"Yâ Rezzâk (الرزاق)",a:"Rızık ve bereket veren",c:308},
-  {n:"Yâ Fettâh (الفتاح)",a:"Kapalı kapıları açan",c:489},
-  {n:"Yâ Şâfî (الشافي)",a:"Maddi manevi şifa veren",c:391},
-  {n:"Yâ Vedûd (الودود)",a:"Sevgi ve muhabbet veren",c:20},
-  {n:"Yâ Latîf (اللطيف)",a:"Lütfu sonsuz olan",c:129},
-  {n:"Yâ Hafîz (الحفيظ)",a:"Tehlikelerden koruyan",c:998}
-];
-function openSiyer(){cModalTitle.innerText="📖 Siyer, Miraç & Kur'an Mucizeleri";cModalBody.innerHTML=SIYER_MUCIZE.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.p}</p><small>${x.k}</small></div>`).join("");contentModal.style.display="flex";}
-function openSunnet(){cModalTitle.innerText="🌿 Peygamberimizin (s.a.v.) Sünnetleri";cModalBody.innerHTML=SUNNETLER.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.p}</p><small>${x.k}</small></div>`).join("");contentModal.style.display="flex";}
-function openDualar(){cModalTitle.innerText="🤲 Sırlı & Faziletli Dualar";cModalBody.innerHTML=DUALAR.map(d=>`<div class="info-card"><h4>${d.b}</h4><div class="dua-ar">${d.ar}</div><div class="dua-tr">${d.tr}</div><p>${d.p}</p></div>`).join("");contentModal.style.display="flex";}
-function openEsma(){cModalTitle.innerText="✨ Esmaül Hüsna";cModalBody.innerHTML=`<div class="esma-grid">`+ESMALAR.map(e=>`<div class="esma-item" onclick="closeModals();openZikir('${e.n}',${e.c})"><b>${e.n}</b><small>${e.a} (${e.c})</small></div>`).join("")+`</div>`;contentModal.style.display="flex";}
+function openMucizeler(){
+  const g=MUCIZELER[gunNo%MUCIZELER.length];
+  cModalTitle.innerText="🌌 Kur'an Mucizeleri (Her Gün Güncellenir)";
+  cModalBody.innerHTML=`<div class="info-card" style="border:2px solid #ffd166;background:#0d5c3b"><h4>⭐ GÜNÜN MUCİZESİ: ${g.b}</h4><div class="dua-ar">${g.ar}</div><div class="dua-tr">${g.tr}</div><small style="color:#ffd166">${g.m}</small><p style="margin-top:6px">${g.p}</p></div>`+MUCIZELER.map(x=>`<div class="info-card"><h4>${x.b}</h4><div class="dua-ar">${x.ar}</div><div class="dua-tr">${x.tr}</div><small style="color:#ffd166">${x.m}</small><p style="margin-top:6px">${x.p}</p></div>`).join("");
+  contentModal.style.display="flex";
+}
+function openKissalar(){
+  const g=PEYGAMBER_KISSALARI[gunNo%PEYGAMBER_KISSALARI.length];
+  cModalTitle.innerText="📜 Peygamber Kıssaları & Duaları";
+  cModalBody.innerHTML=`<div class="info-card" style="border:2px solid #ffd166;background:#0d5c3b"><h4>⭐ GÜNÜN KISSASI: ${g.b}</h4><p>${g.k}</p><div class="dua-ar">${g.ar}</div><div class="dua-tr">${g.tr}</div><small style="color:#ffd166">${g.m}</small></div>`+PEYGAMBER_KISSALARI.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.k}</p><div class="dua-ar">${x.ar}</div><div class="dua-tr">${x.tr}</div><small style="color:#ffd166">${x.m}</small></div>`).join("");
+  contentModal.style.display="flex";
+}
+function openDualar(){
+  const g=DUALAR[gunNo%DUALAR.length];
+  cModalTitle.innerText="🤲 Sırlı & Faziletli Dualar";
+  cModalBody.innerHTML=`<div class="info-card" style="border:2px solid #ffd166;background:#0d5c3b"><h4>⭐ GÜNÜN SIRLI DUASI: ${g.b}</h4><div class="dua-ar">${g.ar}</div><div class="dua-tr">${g.tr}</div><p>${g.p}</p></div>`+DUALAR.map(d=>`<div class="info-card"><h4>${d.b}</h4><div class="dua-ar">${d.ar}</div><div class="dua-tr">${d.tr}</div><p>${d.p}</p></div>`).join("");
+  contentModal.style.display="flex";
+}
+function openEsma(){
+  const g=ESMALAR[gunNo%ESMALAR.length];
+  cModalTitle.innerText="✨ Esmaül Hüsna (Zikir İçin Dokun)";
+  cModalBody.innerHTML=`<div class="info-card" style="border:2px solid #ffd166;background:#0d5c3b;cursor:pointer" onclick="closeModals();openZikir('${g.n}',${g.c})"><h4>⭐ GÜNÜN ESMASI: ${g.n}</h4><p>${g.a} • Zikir Adedi: ${g.c}</p></div><div class="esma-grid">`+ESMALAR.map(e=>`<div class="esma-item" onclick="closeModals();openZikir('${e.n}',${e.c})"><b>${e.n}</b><small>${e.a} (${e.c})</small></div>`).join("")+`</div>`;
+  contentModal.style.display="flex";
+}
+function openSunnet(){
+  cModalTitle.innerText="🌿 Peygamberimizin (s.a.v.) Sünnetleri";
+  cModalBody.innerHTML=SUNNETLER.map(x=>`<div class="info-card"><h4>${x.b}</h4><p>${x.p}</p><small>${x.k}</small></div>`).join("");
+  contentModal.style.display="flex";
+}
 
 async function initApp(){
   renderHadis();
@@ -201,7 +320,6 @@ async function initApp(){
     loadSurah(1);
   }catch(e){setTimeout(initApp,1500);}
 }
-
 async function loadSurah(num){
   currentSurah=Number(num);currentAyah=0;audio.pause();isPlaying=false;playBtn.innerText="▶";
   const rec=reciterSel.value;
@@ -216,17 +334,14 @@ async function loadSurah(num){
     renderAyahs();updatePlayerInfo();
   }catch(e){setTimeout(()=>loadSurah(num),1500);}
 }
-
 function renderAyahs(){
   ayahList.innerHTML=ayahData.map((a,i)=>`<div class="ayah-card ${i===currentAyah?'active':''}" id="ayah_${i}"><div class="ayah-head"><span class="badge">${a.surah} • ${a.inSurah}. Ayet</span><button class="listen-btn" onclick="playAyah(${i})">▶ Dinle</button></div><div class="arabic">${a.arabic}</div>${showTr?`<div class="translit">${a.translit}</div>`:""}<div class="meal">${a.meal}</div></div>`).join("");
 }
-
 function updatePlayerInfo(){
   if(!ayahData[currentAyah])return;
   pTitle.innerText=`${ayahData[currentAyah].surah} • ${ayahData[currentAyah].inSurah}. Ayet`;
   pSub.innerText=reciterSel.options[reciterSel.selectedIndex].text.replace("🎙 ","");
 }
-
 function playAyah(idx){
   currentAyah=idx;const a=ayahData[idx];const rec=reciterSel.value;
   audio.pause();audio.src="https:/"+"/cdn.islamic.network/quran/audio/64/"+rec+"/"+a.num+".mp3";

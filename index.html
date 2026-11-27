@@ -179,14 +179,20 @@ function updatePlayerInfo(){
 function playAyah(idx){
   currentAyah=idx;
   const a=ayahData[idx];
-  const rec=reciterSel.value;
-  audio.src="https:/"+"/cdn.islamic.network/quran/audio/128/"+rec+"/"+a.num+".mp3";
+  console.log("Denenen ses adresi:", a.audioUrl);
+  audio.src=a.audioUrl;
+  audio.onerror=()=>{
+    const rec=reciterSel.value;
+    audio.src=["https://cdn","islamic","network/quran/audio/64/"].join(".")+rec+"/"+a.num+".mp3";
+    audio.play().catch(e=>console.log("Yedek ses hatası:",e));
+  };
   audio.play().catch(e=>console.log("Ses hatası:",e));
   isPlaying=true;playBtn.innerText="⏸";
   updatePlayerInfo();renderAyahs();
   const el=document.getElementById("ayah_"+idx);
   if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 
 function togglePlay(){
   if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}

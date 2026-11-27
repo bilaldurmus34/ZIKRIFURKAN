@@ -180,7 +180,11 @@ function toggleTr(){showTr=!showTr;trToggle.innerText=showTr?"Okunuş: Açık":"
 audio.onended=()=>{if(currentAyah+1<ayahData.length)playAyah(currentAyah+1);else{isPlaying=false;playBtn.innerText="▶";}};
 
 function openZikir(){zikirCount.innerText=zikir;zikirModal.style.display="flex";}
-function addZikir(){zikir++;localStorage.setItem("zf_zikir",zikir);zikirCount.innerText=zikir;if(navigator.vibrate)navigator.vibrate(30);}
+function addZikir(){
+  zikir++;localStorage.setItem("zf_zikir",zikir);zikirCount.innerText=zikir;
+  if(navigator.vibrate)navigator.vibrate(30);
+  if(window.firebaseDB)window.firebaseDB.collection("zikir_stats").doc("genel").set({toplam:firebase.firestore.FieldValue.increment(1)},{merge:true});
+}
 function resetZikir(){zikir=0;localStorage.setItem("zf_zikir",0);zikirCount.innerText=0;}
 
 async function openVakit(){
@@ -200,6 +204,22 @@ async function openVakit(){
 function closeModals(){zikirModal.style.display="none";vakitModal.style.display="none";}
 
 initApp();
+
+(function(){
+  const base=["https://www","gstatic","com/firebasejs/10.14.1/"].join(".");
+  const libs=["firebase-app-compat.js","firebase-analytics-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js"];
+  let loaded=0;
+  libs.forEach(file=>{
+    const s=document.createElement("script");s.src=base+file;
+    s.onload=()=>{loaded++;if(loaded===libs.length){
+      firebase.initializeApp({apiKey:"AIzaSyBxZYXhfJITj6VgHHHKoo58_T0kIYHRJ7U",authDomain:"vuslat-a9bd5."+"firebaseapp.com",projectId:"vuslat-a9bd5",storageBucket:"vuslat-a9bd5.firebasestorage.app",messagingSenderId:"757001180650",appId:"1:757001180650:web:cc2cd7c0d2809dfb830e93",measurementId:"G-G8TMWV1819"});
+      window.firebaseApp=firebase.app();window.firebaseAuth=firebase.auth();window.firebaseDB=firebase.firestore();
+      console.log("ZİKR-İ FURKAN Firebase Bağlantısı Hazır!");
+    }};
+    document.body.appendChild(s);
+  });
+})();
 </script>
 </body>
 </html>
+

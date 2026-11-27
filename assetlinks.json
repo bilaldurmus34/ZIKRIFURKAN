@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.zikrifurkan.app",
-        "sha256_cert_fingerprints": ["AB:1D:EB:99:E5:7C:53:4A:68:13:70:58:63:DE:E7:6F:61:FE:B6:C8:C5:19:F0:FE:7D:C1:8B:00:BB:D4:B7:FA"]
-      }
-    }]

@@ -55,13 +55,14 @@
 
   <div class="controls">
     <select id="surahSel" onchange="loadSurah(this.value)"></select>
-        <select id="reciterSel" onchange="changeReciter()">
-      <option value="Abdul_Basit_Murattal_192kbps">🎙 Abdülbasit Abdüssamed (Tecvidli)</option>
-      <option value="Abdul_Basit_Mujawwad_128kbps">🎙 Abdülbasit Abdüssamed (Mücevved)</option>
-      <option value="Alafasy_128kbps">🎙 Mishary Rashid Alafasy</option>
-      <option value="MaherAlMuaiqly128kbps">🎙 Maher Al Muaiqly</option>
-      <option value="Husary_128kbps">🎙 Mahmud Halil el-Husari</option>
+            <select id="reciterSel" onchange="changeReciter()">
+      <option value="ar.abdulbasitmurattal">🎙 Abdülbasit Abdüssamed (Tecvidli)</option>
+      <option value="ar.abdulsamad">🎙 Abdülbasit Abdüssamed (Mücevved)</option>
+      <option value="ar.alafasy">🎙 Mishary Rashid Alafasy</option>
+      <option value="ar.mahermuaiqly">🎙 Maher Al Muaiqly</option>
+      <option value="ar.husary">🎙 Mahmud Halil el-Husari</option>
     </select>
+
 
   </div>
 
@@ -165,12 +166,14 @@ function playAyah(idx){
   currentAyah=idx;
   const a=ayahData[idx];
   const rec=reciterSel.value;
- audio.src = ["https://cdn","islamic","network/quran/audio/128/"].join(".") + rec + "/" + a.num + ".mp3";
-  audio.play();isPlaying=true;playBtn.innerText="⏸";
+  audio.src="https:/"+"/cdn.islamic.network/quran/audio/128/"+rec+"/"+a.num+".mp3";
+  audio.play().catch(e=>console.log("Ses hatası:",e));
+  isPlaying=true;playBtn.innerText="⏸";
   updatePlayerInfo();renderAyahs();
   const el=document.getElementById("ayah_"+idx);
   if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 
 function togglePlay(){
   if(isPlaying){audio.pause();isPlaying=false;playBtn.innerText="▶";}
